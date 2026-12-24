@@ -1,0 +1,93 @@
+<section class="page-section">
+  <div class="breadcrumbs">
+    <a routerLink="/" class="breadcrumb-link">Shop</a>
+    <span class="muted-text">/</span>
+    <span>{{ categoryInfo() ? categoryInfo()?.name : 'Category' }}</span>
+  </div>
+
+  @if (loading()) {
+    <p class="status-message">Loading category...</p>
+  } @else if (notFound()) {
+    <div class="card state-card">
+      <h1>This category could not be found.</h1>
+      <a routerLink="/" class="text-link">Back to shop</a>
+    </div>
+  } @else if (error()) {
+    <p class="status-message status-error" role="alert">{{ error() }}</p>
+  } @else if (categoryInfo(); as info) {
+    <div class="card shop-hero">
+      <div class="shop-hero-text">
+        <p class="hero-eyebrow">Department</p>
+        <h1>{{ info.name }}</h1>
+        <p class="page-subtitle">{{ info.description }}</p>
+      </div>
+    </div>
+
+    <div class="card search-filter-panel">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            class="search-input"
+            [placeholder]="'Search in ' + info.name + '...'"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+            [attr.aria-label]="'Search in ' + info.name"
+          />
+          @if (searchQuery()) {
+            <button
+              type="button"
+              class="search-clear-btn"
+              (click)="searchQuery.set('')"
+            >
+              Clear
+            </button>
+          }
+        </div>
+
+        <div class="toolbar-selects">
+          <select
+            class="sort-select"
+            [ngModel]="stockFilter()"
+            (ngModelChange)="stockFilter.set($event)"
+            aria-label="Filter by availability"
+          >
+            <option value="all">All availability</option>
+            <option value="in_stock">In stock only</option>
+            <option value="sold_out">Sold out only</option>
+          </select>
+
+          <select
+            class="sort-select"
+            [ngModel]="sortBy()"
+            (ngModelChange)="sortBy.set($event)"
+            aria-label="Sort products"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price_asc">Price: Low to high</option>
+            <option value="price_desc">Price: High to low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    @if (visibleItems().length === 0) {
+      <div class="card state-card">
+        <p>No products in this category match your search.</p>
+        <button
+          type="button"
+          class="text-link button-as-link"
+          (click)="clearSearch()"
+        >
+          Clear search
+        </button>
+      </div>
+    } @else {
+      <div class="shop-grid">
+        @for (item of visibleItems(); track item.id) {
+          <app-product-tile [item]="item" />
+        }
+      </div>
+    }
+  }
+</section>

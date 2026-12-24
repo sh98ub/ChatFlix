@@ -1,0 +1,96 @@
+<header class="site-header-wrapper">
+  <div class="site-header">
+    <div class="container header-inner">
+      <a routerLink="/" class="wordmark">
+        ChatFlix<span class="wordmark-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Main navigation">
+        <a
+          routerLink="/"
+          routerLinkActive="nav-link-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link"
+        >
+          Shop
+        </a>
+
+        @if (!auth.isLoading() && auth.isAuthenticated()) {
+          <a
+            routerLink="/orders"
+            routerLinkActive="nav-link-active"
+            class="nav-link"
+          >
+            Orders
+          </a>
+        }
+
+        <a
+          routerLink="/bag"
+          routerLinkActive="nav-link-active"
+          class="nav-link bag-link"
+        >
+          <span>Bag</span>
+          @if (bag.totalQuantity() > 0) {
+            <span
+              class="bag-pill"
+              [attr.aria-label]="bag.totalQuantity() + ' items in bag'"
+            >
+              {{ bag.totalQuantity() }}
+            </span>
+          }
+        </a>
+
+        @if (!auth.isLoading()) {
+          @if (auth.isAuthenticated()) {
+            <div class="header-auth-group">
+              <span class="header-user-greeting" [title]="auth.user()?.email || ''">
+                Hi, {{ firstName() }}
+              </span>
+              <button
+                type="button"
+                class="header-logout-btn"
+                (click)="handleLogout()"
+              >
+                Log out
+              </button>
+            </div>
+          } @else {
+            <div class="header-auth-group">
+              <a
+                routerLink="/login"
+                routerLinkActive="nav-link-active"
+                class="nav-link"
+              >
+                Log in
+              </a>
+              <a routerLink="/signup" class="header-signup-btn">Sign up</a>
+            </div>
+          }
+        }
+      </nav>
+    </div>
+  </div>
+
+  <nav class="category-bar" aria-label="Product categories">
+    <div class="container category-bar-inner">
+      <a
+        routerLink="/"
+        routerLinkActive="cat-nav-link-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="cat-nav-link"
+      >
+        All Products
+      </a>
+      @for (cat of categories; track cat.slug) {
+        <a
+          [routerLink]="['/category', cat.slug]"
+          routerLinkActive="cat-nav-link-active"
+          class="cat-nav-link"
+        >
+          {{ cat.name }}
+        </a>
+      }
+    </div>
+  </nav>
+</header>

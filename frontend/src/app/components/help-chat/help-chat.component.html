@@ -1,0 +1,131 @@
+<div class="assistant-root">
+  @if (isOpen()) {
+    <section class="assistant-panel" aria-label="ChatFlix Assistant">
+      <div class="assistant-header">
+        <div>
+          <h2 class="assistant-title">ChatFlix Assistant</h2>
+          <p class="assistant-subtitle">ChatFlix product, bag &amp; order help</p>
+        </div>
+        <div class="assistant-header-actions">
+          <button
+            type="button"
+            class="assistant-refresh"
+            aria-label="Restart conversation"
+            title="Restart conversation"
+            (click)="handleRestart()"
+          >
+            <svg
+              [class.assistant-refresh-spin]="isRefreshing()"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5M20 3.5v5h-5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="assistant-close"
+            aria-label="Close assistant"
+            (click)="isOpen.set(false)"
+          >
+            ×
+          </button>
+        </div>
+      </div>
+
+      <div class="assistant-messages">
+        @for (msg of messages(); track msg.id) {
+          <div
+            class="chat-row"
+            [class.chat-row-user]="msg.sender === 'user'"
+            [class.chat-row-assistant]="msg.sender === 'assistant'"
+          >
+            <div
+              class="chat-bubble"
+              [class.chat-bubble-user]="msg.sender === 'user'"
+              [class.chat-bubble-assistant]="msg.sender === 'assistant'"
+            >
+              @for (part of formatParts(msg.text); track $index) {
+                @if (part.bold) {
+                  <strong>{{ part.text }}</strong>
+                } @else {
+                  {{ part.text }}
+                }
+              }
+            </div>
+          </div>
+        }
+
+        @if (messages().length === 1 && !isLoading()) {
+          <div class="quick-prompts">
+            @for (prompt of quickPrompts; track prompt) {
+              <button
+                type="button"
+                class="quick-prompt-btn"
+                (click)="submitMessage(prompt)"
+              >
+                {{ prompt }}
+              </button>
+            }
+          </div>
+        }
+
+        @if (isLoading()) {
+          <div class="chat-row chat-row-assistant">
+            <div class="chat-bubble chat-bubble-assistant chat-typing">
+              Typing...
+            </div>
+          </div>
+        }
+        <div #messagesEnd></div>
+      </div>
+
+      <div class="assistant-input-bar">
+        <input
+          #chatInput
+          type="text"
+          class="assistant-input"
+          placeholder="Ask a question..."
+          maxlength="500"
+          [ngModel]="inputValue()"
+          (ngModelChange)="inputValue.set($event)"
+          (keydown)="handleKeyDown($event)"
+          aria-label="Message ChatFlix Assistant"
+        />
+        <button
+          type="button"
+          class="btn-primary assistant-send"
+          [disabled]="isLoading() || !inputValue().trim()"
+          (click)="handleSend()"
+        >
+          Send
+        </button>
+      </div>
+    </section>
+  }
+
+  <button
+    type="button"
+    class="assistant-fab"
+    [attr.aria-label]="isOpen() ? 'Close ChatFlix Assistant' : 'Open ChatFlix Assistant'"
+    (click)="toggleOpen()"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 5.5C4 4.67 4.67 4 5.5 4H18.5C19.33 4 20 4.67 20 5.5V14.5C20 15.33 19.33 16 18.5 16H9L4.8 19.6C4.42 19.93 4 19.66 4 19.16V5.5Z"
+        stroke="#F8FAFC"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+</div>

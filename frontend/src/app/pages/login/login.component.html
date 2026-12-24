@@ -1,0 +1,78 @@
+<section class="page-section auth-page">
+  <div class="card auth-card">
+    <div class="auth-card-header">
+      <p class="hero-eyebrow">Welcome back</p>
+      <h1 class="auth-heading">Log in to ChatFlix</h1>
+      <p class="muted-text">
+        Sign in with your email and password to continue shopping.
+      </p>
+    </div>
+
+    @if (serverError()) {
+      <div class="auth-alert" role="alert">{{ serverError() }}</div>
+    }
+
+    <form class="auth-form" (submit)="handleSubmit($event)" novalidate>
+      <div class="form-field">
+        <label for="login-email">Email address</label>
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          [ngModel]="email()"
+          (ngModelChange)="email.set($event)"
+        />
+        @if (errors().email) {
+          <p class="field-error">{{ errors().email }}</p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="login-password">Password</label>
+        <div class="password-input-wrap">
+          <input
+            id="login-password"
+            name="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+          />
+          <button
+            type="button"
+            class="password-toggle-btn"
+            (click)="showPassword.set(!showPassword())"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+          >
+            {{ showPassword() ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        @if (errors().password) {
+          <p class="field-error">{{ errors().password }}</p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="btn-primary auth-submit-btn"
+        [disabled]="isSubmitting()"
+      >
+        {{ isSubmitting() ? 'Logging in...' : 'Log in' }}
+      </button>
+    </form>
+
+    <p class="auth-footer-text muted-text">
+      New to ChatFlix?
+      <a
+        routerLink="/signup"
+        [queryParams]="redirectTo !== '/' ? { redirect: redirectTo } : null"
+        class="auth-switch-link"
+      >
+        Create an account
+      </a>
+    </p>
+  </div>
+</section>

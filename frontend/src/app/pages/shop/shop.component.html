@@ -1,0 +1,142 @@
+<section class="page-section">
+  <div class="card shop-hero">
+    <div class="shop-hero-text">
+      <p class="hero-eyebrow">Curated Department Store</p>
+      <h1>Shop the collection</h1>
+      <p class="page-subtitle">
+        Everyday essentials across Electronics, Fashion, Home &amp; Kitchen, Beauty, and Sports.
+      </p>
+    </div>
+  </div>
+
+  @if (!loading() && !error() && categories().length > 0) {
+    <div class="categories-section">
+      <div class="section-header-row">
+        <h2>Shop by category</h2>
+        <span class="muted-text">Explore all 5 departments</span>
+      </div>
+      <div class="category-cards-grid">
+        @for (cat of categories(); track cat.slug) {
+          <a [routerLink]="['/category', cat.slug]" class="card category-card">
+            <div class="category-card-thumb">
+              <img
+                [src]="getCategoryImage(cat.slug)"
+                [alt]="cat.name"
+                class="category-card-img"
+              />
+            </div>
+            <div class="category-card-body">
+              <h3>{{ cat.name }}</h3>
+              <span class="muted-text category-count">{{ cat.count }} items</span>
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="status-message">Loading collection...</p>
+  } @else if (error()) {
+    <p class="status-message status-error" role="alert">{{ error() }}</p>
+  } @else {
+    <div class="card search-filter-panel">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search products by name, category, or feature..."
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+            aria-label="Search products"
+          />
+          @if (searchQuery()) {
+            <button
+              type="button"
+              class="search-clear-btn"
+              (click)="searchQuery.set('')"
+            >
+              Clear
+            </button>
+          }
+        </div>
+
+        <div class="toolbar-selects">
+          <select
+            class="sort-select"
+            [ngModel]="stockFilter()"
+            (ngModelChange)="stockFilter.set($event)"
+            aria-label="Filter by availability"
+          >
+            <option value="all">All availability</option>
+            <option value="in_stock">In stock only</option>
+            <option value="sold_out">Sold out only</option>
+          </select>
+
+          <select
+            class="sort-select"
+            [ngModel]="sortBy()"
+            (ngModelChange)="sortBy.set($event)"
+            aria-label="Sort products"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price_asc">Price: Low to high</option>
+            <option value="price_desc">Price: High to low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Filter by category">
+        <button
+          type="button"
+          class="filter-btn"
+          [class.filter-btn-active]="selectedCategory() === 'all'"
+          (click)="selectedCategory.set('all')"
+        >
+          All ({{ items().length }})
+        </button>
+        @for (cat of categories(); track cat.slug) {
+          <button
+            type="button"
+            class="filter-btn"
+            [class.filter-btn-active]="selectedCategory() === cat.name"
+            (click)="selectedCategory.set(cat.name)"
+          >
+            {{ cat.name }} ({{ cat.count }})
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="results-bar">
+      <p class="muted-text">
+        Showing {{ visibleItems().length }} of {{ items().length }} products
+      </p>
+      @if (hasActiveFilters()) {
+        <button type="button" class="remove-btn" (click)="resetFilters()">
+          Reset filters
+        </button>
+      }
+    </div>
+
+    @if (visibleItems().length === 0) {
+      <div class="card state-card">
+        <p>No products match your search or filters.</p>
+        <button
+          type="button"
+          class="text-link button-as-link"
+          (click)="resetFilters()"
+        >
+          Reset filters
+        </button>
+      </div>
+    } @else {
+      <div class="shop-grid">
+        @for (item of visibleItems(); track item.id) {
+          <app-product-tile [item]="item" />
+        }
+      </div>
+    }
+  }
+</section>

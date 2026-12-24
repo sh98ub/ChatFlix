@@ -1,0 +1,96 @@
+<section class="page-section">
+  <div class="bag-header-row">
+    <h1 class="page-heading">Your Bag</h1>
+    @if (bag.items().length > 0) {
+      <button type="button" class="remove-btn" (click)="bag.clearBag()">
+        Clear bag
+      </button>
+    }
+  </div>
+
+  @if (bag.items().length === 0) {
+    <div class="card state-card">
+      <p>Your bag is empty.</p>
+      <a routerLink="/" class="text-link">Continue shopping</a>
+    </div>
+  } @else {
+    <div class="bag-layout">
+      <div class="card bag-list-card">
+        @for (item of bag.items(); track item.id) {
+          <div class="bag-row">
+            <div class="bag-thumb-box">
+              <img [src]="item.image" [alt]="item.name" class="bag-thumb" />
+            </div>
+
+            <div class="bag-item-info">
+              <a [routerLink]="['/item', item.id]" class="bag-item-name">
+                {{ item.name }}
+              </a>
+              <p class="bag-unit-price">{{ formatPrice(item.price) }}</p>
+            </div>
+
+            <div
+              class="quantity-stepper"
+              [attr.aria-label]="'Quantity for ' + item.name"
+            >
+              <button
+                type="button"
+                class="stepper-btn"
+                [disabled]="item.quantity <= 1"
+                [attr.aria-label]="'Decrease quantity of ' + item.name"
+                (click)="bag.decreaseQuantity(item.id)"
+              >
+                -
+              </button>
+              <span class="stepper-value">{{ item.quantity }}</span>
+              <button
+                type="button"
+                class="stepper-btn"
+                [attr.aria-label]="'Increase quantity of ' + item.name"
+                (click)="bag.increaseQuantity(item.id)"
+              >
+                +
+              </button>
+            </div>
+
+            <div class="bag-line-actions">
+              <span class="price-text">
+                {{ formatPrice(lineTotal(item.price, item.quantity)) }}
+              </span>
+              <button
+                type="button"
+                class="remove-btn"
+                (click)="bag.removeItem(item.id)"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <aside class="card summary-card summary-sticky">
+        <h2>Summary</h2>
+        <div class="summary-row">
+          <span>Items</span>
+          <span>{{ bag.totalQuantity() }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span class="price-text">{{ formatPrice(bag.subtotal()) }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span class="muted-text">Free (Demo)</span>
+        </div>
+        <div class="summary-row summary-total-row">
+          <span>Total</span>
+          <span class="price-text">{{ formatPrice(bag.subtotal()) }}</span>
+        </div>
+        <a routerLink="/checkout" class="btn-primary summary-checkout-btn">
+          Checkout
+        </a>
+      </aside>
+    </div>
+  }
+</section>

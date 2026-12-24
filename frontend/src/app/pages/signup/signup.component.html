@@ -1,0 +1,110 @@
+<section class="page-section auth-page">
+  <div class="card auth-card">
+    <div class="auth-card-header">
+      <p class="hero-eyebrow">Join ChatFlix</p>
+      <h1 class="auth-heading">Create your account</h1>
+      <p class="muted-text">
+        Sign up for faster checkout and personalized shopping.
+      </p>
+    </div>
+
+    @if (serverError()) {
+      <div class="auth-alert" role="alert">{{ serverError() }}</div>
+    }
+
+    <form class="auth-form" (submit)="handleSubmit($event)" novalidate>
+      <div class="form-field">
+        <label for="signup-name">Full name</label>
+        <input
+          id="signup-name"
+          name="fullName"
+          type="text"
+          autocomplete="name"
+          placeholder="Alex Sharma"
+          [ngModel]="fullName()"
+          (ngModelChange)="fullName.set($event)"
+        />
+        @if (errors().fullName) {
+          <p class="field-error">{{ errors().fullName }}</p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="signup-email">Email address</label>
+        <input
+          id="signup-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          [ngModel]="email()"
+          (ngModelChange)="email.set($event)"
+        />
+        @if (errors().email) {
+          <p class="field-error">{{ errors().email }}</p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="signup-password">Password</label>
+        <div class="password-input-wrap">
+          <input
+            id="signup-password"
+            name="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            autocomplete="new-password"
+            placeholder="At least 6 characters"
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+          />
+          <button
+            type="button"
+            class="password-toggle-btn"
+            (click)="showPassword.set(!showPassword())"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+          >
+            {{ showPassword() ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        @if (errors().password) {
+          <p class="field-error">{{ errors().password }}</p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="signup-confirm-password">Confirm password</label>
+        <input
+          id="signup-confirm-password"
+          name="confirmPassword"
+          [type]="showPassword() ? 'text' : 'password'"
+          autocomplete="new-password"
+          placeholder="Re-enter your password"
+          [ngModel]="confirmPassword()"
+          (ngModelChange)="confirmPassword.set($event)"
+        />
+        @if (errors().confirmPassword) {
+          <p class="field-error">{{ errors().confirmPassword }}</p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="btn-primary auth-submit-btn"
+        [disabled]="isSubmitting()"
+      >
+        {{ isSubmitting() ? 'Creating account...' : 'Sign up' }}
+      </button>
+    </form>
+
+    <p class="auth-footer-text muted-text">
+      Already have an account?
+      <a
+        routerLink="/login"
+        [queryParams]="redirectTo !== '/' ? { redirect: redirectTo } : null"
+        class="auth-switch-link"
+      >
+        Log in
+      </a>
+    </p>
+  </div>
+</section>

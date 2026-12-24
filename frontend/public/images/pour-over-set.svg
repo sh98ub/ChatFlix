@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <path d="M180,68 C173,54 186,44 180,32" stroke="#C7A27C" stroke-width="4" stroke-linecap="round" />
+  <path d="M210,64 C203,50 216,40 210,28" stroke="#C7A27C" stroke-width="4" stroke-linecap="round" />
+  <polygon points="132,96 268,96 226,174 174,174" fill="#FFFFFF" stroke="#0F172A" stroke-width="6" stroke-linejoin="round" />
+  <line x1="154" y1="120" x2="246" y2="120" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+  <path d="M166,174 L234,174 L268,304 C271,318 260,326 246,326 L154,326 C140,326 129,318 132,304 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="6" stroke-linejoin="round" />
+  <path d="M148,256 L252,256 L263,302 C265,313 257,320 245,320 L155,320 C143,320 135,313 137,302 Z" fill="#C7A27C" fill-opacity="0.55" />
+  <path d="M245,204 C288,204 288,274 256,274" stroke="#1E3A5F" stroke-width="9" stroke-linecap="round" />
+  <rect x="166" y="167" width="68" height="15" rx="5" fill="#1E3A5F" stroke="#0F172A" stroke-width="3" />
+  <rect x="126" y="328" width="148" height="10" rx="5" fill="#CBD5E1" stroke="#0F172A" stroke-width="4" />
+</svg>

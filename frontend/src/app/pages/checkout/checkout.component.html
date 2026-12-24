@@ -1,0 +1,142 @@
+@if (orderConfirmed()) {
+  <section class="page-section">
+    <div class="card state-card confirmation-card">
+      <p class="hero-eyebrow">Order {{ orderReference() }}</p>
+      <h1>Thank you, your order is confirmed.</h1>
+      <p class="muted-text">
+        This is a demo order{{ confirmedName() ? ' for ' + confirmedName() : '' }}. No payment was taken.
+      </p>
+      <div class="confirmation-actions">
+        @if (auth.isAuthenticated()) {
+          <a routerLink="/orders" class="btn-primary">View your orders</a>
+        }
+        <a routerLink="/" class="text-link">Continue shopping</a>
+      </div>
+    </div>
+  </section>
+} @else if (bag.items().length === 0) {
+  <section class="page-section">
+    <h1 class="page-heading">Checkout</h1>
+    <div class="card state-card">
+      <p>Your bag is empty.</p>
+      <div class="confirmation-actions">
+        @if (auth.isAuthenticated()) {
+          <a routerLink="/orders" class="btn-primary">View your orders</a>
+        }
+        <a routerLink="/" class="text-link">Continue shopping</a>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="page-section">
+    <h1 class="page-heading">Checkout</h1>
+
+    <div class="checkout-layout">
+      <form class="card checkout-form" (submit)="handleSubmit($event)" novalidate>
+        <div class="checkout-form-header">
+          <h2>Delivery details</h2>
+          @if (!auth.isAuthenticated()) {
+            <p class="muted-text checkout-auth-hint">
+              Have an account?
+              <a
+                routerLink="/login"
+                [queryParams]="{ redirect: '/checkout' }"
+                class="auth-switch-link"
+              >
+                Log in
+              </a>
+            </p>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="fullName">Full name</label>
+          <input
+            id="fullName"
+            name="fullName"
+            type="text"
+            [ngModel]="fullName()"
+            (ngModelChange)="fullName.set($event)"
+          />
+          @if (errors().fullName) {
+            <p class="field-error">{{ errors().fullName }}</p>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+          />
+          @if (errors().email) {
+            <p class="field-error">{{ errors().email }}</p>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="mobile">Mobile number</label>
+          <input
+            id="mobile"
+            name="mobile"
+            type="tel"
+            [ngModel]="mobile()"
+            (ngModelChange)="mobile.set($event)"
+          />
+          @if (errors().mobile) {
+            <p class="field-error">{{ errors().mobile }}</p>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="address">Delivery address</label>
+          <textarea
+            id="address"
+            name="address"
+            rows="4"
+            [ngModel]="address()"
+            (ngModelChange)="address.set($event)"
+          ></textarea>
+          @if (errors().address) {
+            <p class="field-error">{{ errors().address }}</p>
+          }
+        </div>
+
+        @if (submitError()) {
+          <div class="auth-alert" role="alert">{{ submitError() }}</div>
+        }
+
+        <button
+          type="submit"
+          class="btn-primary confirm-order-btn"
+          [disabled]="isSubmitting()"
+        >
+          {{ isSubmitting() ? 'Placing order...' : 'Confirm order' }}
+        </button>
+      </form>
+
+      <aside class="card summary-card summary-sticky">
+        <h2>Order summary</h2>
+        <div class="checkout-summary-items">
+          @for (item of bag.items(); track item.id) {
+            <div class="summary-row">
+              <span>{{ item.name }} × {{ item.quantity }}</span>
+              <span>{{ formatPrice(lineTotal(item.price, item.quantity)) }}</span>
+            </div>
+          }
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span class="muted-text">Free (Demo)</span>
+        </div>
+        <div class="summary-row summary-total-row">
+          <span>Total</span>
+          <span class="price-text">{{ formatPrice(bag.subtotal()) }}</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+}

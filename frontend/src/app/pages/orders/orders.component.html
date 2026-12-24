@@ -1,0 +1,121 @@
+@if (auth.isLoading()) {
+  <section class="page-section">
+    <h1 class="page-heading">Your Orders</h1>
+    <p class="status-message">Loading your orders...</p>
+  </section>
+} @else if (!auth.isAuthenticated()) {
+  <section class="page-section">
+    <h1 class="page-heading">Your Orders</h1>
+    <div class="card state-card orders-auth-card">
+      <p>Please log in to view your past orders.</p>
+      <div class="confirmation-actions">
+        <a
+          routerLink="/login"
+          [queryParams]="{ redirect: '/orders' }"
+          class="btn-primary"
+        >
+          Log in
+        </a>
+        <a routerLink="/" class="text-link">Continue shopping</a>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="page-section">
+    <div class="orders-header-row">
+      <h1 class="page-heading">Your Orders</h1>
+      @if (!isLoading() && !error() && orders().length > 0) {
+        <span class="muted-text orders-count">
+          {{ orders().length }} {{ orders().length === 1 ? 'order' : 'orders' }}
+        </span>
+      }
+    </div>
+
+    @if (isLoading()) {
+      <p class="status-message">Loading your orders...</p>
+    } @else if (error()) {
+      <div class="card state-card">
+        <p class="status-error">{{ error() }}</p>
+        <button
+          type="button"
+          class="btn-secondary orders-retry-btn"
+          (click)="loadOrders()"
+        >
+          Try again
+        </button>
+      </div>
+    } @else if (orders().length === 0) {
+      <div class="card state-card">
+        <p>You haven't placed any orders yet.</p>
+        <a routerLink="/" class="text-link">Start shopping</a>
+      </div>
+    } @else {
+      <div class="orders-list">
+        @for (order of orders(); track order.order_ref) {
+          <article class="card order-card">
+            <div class="order-card-header">
+              <div class="order-meta-group">
+                <div class="order-meta-item">
+                  <span class="order-meta-label">Order</span>
+                  <span class="order-meta-value">{{ order.order_ref }}</span>
+                </div>
+                <div class="order-meta-item">
+                  <span class="order-meta-label">Placed on</span>
+                  <span class="order-meta-value">
+                    {{ formatOrderDate(order.created_at) }}
+                  </span>
+                </div>
+                <div class="order-meta-item">
+                  <span class="order-meta-label">Total</span>
+                  <span class="order-meta-value price-text">
+                    {{ formatPrice(order.total) }}
+                  </span>
+                </div>
+              </div>
+              <span class="order-status-badge">{{ order.status }}</span>
+            </div>
+
+            <div class="order-items-list">
+              @for (item of order.items; track $index) {
+                <div class="order-item-row">
+                  <div class="bag-thumb-box">
+                    @if (getItemImage(item.item_id)) {
+                      <img
+                        [src]="getItemImage(item.item_id)"
+                        [alt]="item.name"
+                        class="bag-thumb"
+                      />
+                    } @else {
+                      <span class="order-thumb-placeholder" aria-hidden="true">
+                        {{ item.name.slice(0, 1) }}
+                      </span>
+                    }
+                  </div>
+                  <div class="order-item-info">
+                    <a [routerLink]="['/item', item.item_id]" class="bag-item-name">
+                      {{ item.name }}
+                    </a>
+                    <p class="bag-unit-price">
+                      Qty {{ item.quantity }} · {{ formatPrice(item.price) }} each
+                    </p>
+                  </div>
+                  <span class="price-text order-item-total">
+                    {{ formatPrice(lineTotal(item.price, item.quantity)) }}
+                  </span>
+                </div>
+              }
+            </div>
+
+            <div class="order-card-footer muted-text">
+              <span>Ordered by {{ order.full_name }} ({{ order.email }})</span>
+              <span>
+                {{ totalItems(order) }}
+                {{ totalItems(order) === 1 ? 'item' : 'items' }}
+              </span>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+}

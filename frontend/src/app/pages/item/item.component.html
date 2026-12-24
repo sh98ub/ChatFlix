@@ -1,0 +1,110 @@
+<section class="page-section">
+  <div class="breadcrumbs">
+    <a routerLink="/" class="breadcrumb-link">Shop</a>
+    @if (item(); as current) {
+      @if (categorySlug()) {
+        <span class="muted-text">/</span>
+        <a [routerLink]="['/category', categorySlug()]" class="breadcrumb-link">
+          {{ current.category }}
+        </a>
+      }
+      <span class="muted-text">/</span>
+      <span>{{ current.name }}</span>
+    }
+  </div>
+
+  @if (loading()) {
+    <p class="status-message">Loading item...</p>
+  } @else if (notFound()) {
+    <div class="card state-card">
+      <h1>This item could not be found.</h1>
+      <a routerLink="/" class="text-link">Back to shop</a>
+    </div>
+  } @else if (error()) {
+    <p class="status-message status-error" role="alert">{{ error() }}</p>
+  } @else if (item(); as current) {
+    <div class="item-layout">
+      <div class="item-image-tile">
+        <img [src]="current.image" [alt]="current.name" class="item-large-image" />
+      </div>
+
+      <div class="item-details">
+        <div class="item-badges-row">
+          @if (current.category) {
+            <span class="item-category-pill">{{ current.category }}</span>
+          }
+          <span
+            class="item-stock-tag"
+            [class.item-stock-in]="current.in_stock"
+            [class.item-stock-out]="!current.in_stock"
+          >
+            {{ current.in_stock ? 'In stock' : 'Sold out' }}
+          </span>
+        </div>
+
+        <h1>{{ current.name }}</h1>
+        <p class="item-price">{{ formatPrice(current.price) }}</p>
+        <p class="item-description">{{ current.description }}</p>
+
+        <div class="item-actions">
+          <button
+            type="button"
+            class="btn-primary item-add-btn"
+            [class.btn-added]="justAdded()"
+            [disabled]="!current.in_stock"
+            (click)="handleAdd()"
+          >
+            @if (!current.in_stock) {
+              Sold out
+            } @else if (justAdded()) {
+              Added to bag
+            } @else {
+              Add to bag
+            }
+          </button>
+
+          @if (quantityInBag() > 0) {
+            <a routerLink="/bag" class="btn-secondary">
+              View bag ({{ quantityInBag() }})
+            </a>
+          }
+        </div>
+
+        <div class="card item-info-card">
+          <div class="item-info-row">
+            <span class="muted-text">Category</span>
+            <span>{{ current.category }}</span>
+          </div>
+          <div class="item-info-row">
+            <span class="muted-text">Availability</span>
+            <span>
+              {{ current.in_stock ? 'Ready for demo order' : 'Currently unavailable' }}
+            </span>
+          </div>
+          <div class="item-info-row">
+            <span class="muted-text">Bag storage</span>
+            <span>Saved in your browser</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (relatedItems().length > 0) {
+      <div class="related-section">
+        <div class="section-header-row">
+          <h2>More in {{ current.category }}</h2>
+          @if (categorySlug()) {
+            <a [routerLink]="['/category', categorySlug()]" class="text-link">
+              View all
+            </a>
+          }
+        </div>
+        <div class="shop-grid">
+          @for (related of relatedItems(); track related.id) {
+            <app-product-tile [item]="related" />
+          }
+        </div>
+      </div>
+    }
+  }
+</section>

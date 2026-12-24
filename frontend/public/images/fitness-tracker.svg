@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <ellipse cx="200" cy="348" rx="70" ry="10" fill="#0F172A" fill-opacity="0.12" />
+  <rect x="166" y="48" width="68" height="292" rx="34" fill="#1E3A5F" stroke="#0F172A" stroke-width="5" />
+  <rect x="156" y="106" width="88" height="176" rx="28" fill="#0F172A" stroke="#D7D2C8" stroke-width="4" />
+  <rect x="166" y="118" width="68" height="152" rx="20" fill="#18221E" />
+  <polyline points="174,188 188,188 196,162 206,214 214,188 226,188" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="200" y="152" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="700">8,420</text>
+  <rect x="182" y="240" width="36" height="8" rx="4" fill="#6B7F73" />
+</svg>
