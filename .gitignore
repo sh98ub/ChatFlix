@@ -1,0 +1,27 @@
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+
+# Python / Backend
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Angular / Frontend
+node_modules/
+dist/
+.angular/
+out-tsc/
+tmp/
+coverage/
+npm-debug.log*
+yarn-error.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
